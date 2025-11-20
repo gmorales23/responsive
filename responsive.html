@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Star Wars Galaxy</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f5f5f5;
+        }
+        
+        .navbar {
+            background-color: #6c757d !important;
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            color: white !important;
+        }
+        
+        .navbar-toggler {
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255, 255, 255, 0.9)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+        
+        .navbar-nav .nav-link {
+            color: rgba(255, 255, 255, 0.7) !important;
+        }
+        
+        .navbar-nav .nav-link:hover {
+            color: white !important;
+        }
+        
+        .carousel-text {
+            border: 2px solid #dc3545;
+            padding: 10px 20px;
+            display: inline-block;
+            background-color: white;
+        }
+        
+        .hero-section {
+            text-align: center;
+            padding: 60px 0 40px 0;
+        }
+        
+        .hero-section h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .sidebar-option {
+            background-color: white;
+            border: 1px solid #dee2e6;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .sidebar-option:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .sidebar-option a {
+            text-decoration: none;
+            color: #212529;
+        }
+        
+        .content-section {
+            background-color: white;
+            padding: 30px;
+            border-radius: 5px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .content-column {
+            text-align: justify;
+            margin-bottom: 20px;
+        }
+        
+        /* Estilos para el navbar colapsado en MD y SM */
+        .navbar-collapse {
+            background-color: #6c757d;
+        }
+        
+        .navbar-collapse .search-mobile {
+            padding: 0.5rem 1rem;
+        }
+        
+        .navbar-collapse .search-mobile input {
+            width: 100%;
+        }
+        
+        .navbar-collapse .nav-link {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Menú Opciones para MD y SM */
+        .opciones-nav-item {
+            position: relative;
+        }
+        
+        .opciones-nav-link {
+            cursor: pointer;
+        }
+        
+        .opciones-submenu {
+            display: none;
+            background-color: white;
+            border: 2px solid #dc3545;
+            position: absolute;
+            left: 0;
+            right: 0;
+            margin: 0 1rem;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .opciones-submenu.show {
+            display: block;
+        }
+        
+        .opciones-submenu a {
+            display: block;
+            padding: 15px 20px;
+            color: #212529;
+            text-decoration: none;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .opciones-submenu a:last-child {
+            border-bottom: none;
+        }
+        
+        .opciones-submenu a:hover {
+            background-color: #f8f9fa;
+        }
+        
+        /* Desktop: mostrar hero y sidebar */
+        @media (min-width: 992px) {
+            .hero-section {
+                display: block;
+            }
+            
+            .sidebar-desktop {
+                display: block;
+            }
+            
+            .navbar-collapse .search-mobile {
+                display: none;
+            }
+            
+            .opciones-nav-item {
+                display: none;
+            }
+            
+            .navbar-nav .nav-link {
+                border-bottom: none;
+            }
+        }
+        
+        /* MD y SM: ocultar hero y sidebar lateral */
+        @media (max-width: 991px) {
+            .hero-section {
+                display: none;
+            }
+            
+            .sidebar-desktop {
+                display: none;
+            }
+            
+            .search-desktop {
+                display: none;
+            }
+            
+            .content-section {
+                margin-top: 1rem;
+            }
+        }
+        
+        /* SM: contenido en 1 columna */
+        @media (max-width: 767px) {
+            .content-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">STAR WARS GALAXY</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <!-- Search en móvil/tablet -->
+                <div class="search-mobile d-lg-none">
+                    <input class="form-control" type="search" placeholder="Search" aria-label="Search">
+                </div>
+                
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Jedi</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Sith</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Naves</a>
+                    </li>
+                    <!-- Opciones solo en MD y SM -->
+                    <li class="nav-item opciones-nav-item d-lg-none">
+                        <a class="nav-link opciones-nav-link" id="opcionesToggle">Planetas</a>
+                        <div class="opciones-submenu" id="opcionesMenu">
+                            <a href="#">Tatooine</a>
+                            <a href="#">Coruscant</a>
+                            <a href="#">Hoth</a>
+                            <a href="#">Endor</a>
+                        </div>
+                    </li>
+                </ul>
+                
+                <!-- Search en desktop -->
+                <form class="d-none d-lg-flex search-desktop" role="search">
+                    <input class="form-control" type="search" placeholder="Search" aria-label="Search">
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section con Carrusel (solo en LG) -->
+    <div class="hero-section">
+        <h1>La Fuerza te acompaña...</h1>
+        <div class="carousel-text" id="carouselText">
+            ...en una galaxia muy, muy lejana
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mt-4 mb-5">
+        <div class="row">
+            <!-- Sidebar (solo en LG) -->
+            <div class="col-lg-3 mb-4 sidebar-desktop">
+                <div class="sidebar-option">
+                    <a href="#">Tatooine</a>
+                </div>
+                <div class="sidebar-option">
+                    <a href="#">Coruscant</a>
+                </div>
+                <div class="sidebar-option">
+                    <a href="#">Hoth</a>
+                </div>
+                <div class="sidebar-option">
+                    <a href="#">Endor</a>
+                </div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="col-lg-9">
+                <div class="content-section">
+                    <div class="row">
+                        <div class="col-md-6 col-lg-4 content-column">
+                            <p>La historia de Star Wars comenzó hace mucho tiempo en una galaxia muy lejana. Los Jedi, guardianes de la paz y la justicia, utilizaban la Fuerza para mantener el equilibrio en el universo conocido.</p>
+                            <p>Luke Skywalker descubrió su destino cuando conoció a Obi-Wan Kenobi en las arenas de Tatooine. El viejo maestro Jedi le reveló la verdad sobre su padre y le entregó un sable de luz que alguna vez perteneció a Anakin.</p>
+                            <p>El Imperio Galáctico, liderado por el Emperador Palpatine y su aprendiz Darth Vader, controlaba la galaxia con puño de hierro. La Estrella de la Muerte era su arma definitiva, capaz de destruir planetas enteros.</p>
+                        </div>
+                        <div class="col-md-6 col-lg-4 content-column">
+                            <p>La Alianza Rebelde luchaba valientemente contra la tiranía imperial. Leia Organa, princesa de Alderaan, era una de las líderes más importantes de la resistencia. Han Solo y Chewbacca se unieron a la causa después de su encuentro en Mos Eisley.</p>
+                            <p>El Halcón Milenario era conocido como la nave más rápida de la galaxia, capaz de hacer el viaje del corredor de Kessel en menos de doce parsecs. Sus aventuras los llevaron desde Hoth hasta el bosque de Endor.</p>
+                            <p>Yoda, el Gran Maestro Jedi, entrenó a Luke en los pantanos de Dagobah. Allí aprendió que el tamaño no importa y que la Fuerza fluye a través de todos los seres vivientes en el universo.</p>
+                        </div>
+                        <div class="col-md-6 col-lg-4 content-column">
+                            <p>Los sables de luz son el arma distintiva de los Jedi y los Sith. Cada color representa diferentes aspectos de la Fuerza: azul para los guardianes, verde para los cónsules, rojo para quienes abrazan el lado oscuro.</p>
+                            <p>La batalla final en la segunda Estrella de la Muerte marcó el fin del Imperio. Luke rechazó el lado oscuro y redimió a su padre, quien finalmente cumplió la profecía del Elegido al destruir al Emperador.</p>
+                            <p>Las enseñanzas de los antiguos textos Jedi permanecen como guía para las nuevas generaciones. Que la Fuerza te acompañe, siempre.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Carrusel de texto que cambia cada 2 segundos (solo en desktop)
+        const carouselTexts = [
+            '...en una galaxia muy, muy lejana',
+            '...el lado oscuro te acecha siempre',
+            '...que la Fuerza te acompañe, joven Padawan'
+        ];
+        
+        let currentIndex = 0;
+        const carouselElement = document.getElementById('carouselText');
+        
+        if (carouselElement) {
+            function rotateText() {
+                currentIndex = (currentIndex + 1) % carouselTexts.length;
+                carouselElement.style.opacity = '0';
+                
+                setTimeout(() => {
+                    carouselElement.textContent = carouselTexts[currentIndex];
+                    carouselElement.style.opacity = '1';
+                }, 300);
+            }
+            
+            carouselElement.style.transition = 'opacity 0.3s ease-in-out';
+            setInterval(rotateText, 2000);
+        }
+        
+        // Toggle del menú Opciones en MD y SM
+        const opcionesToggle = document.getElementById('opcionesToggle');
+        const opcionesMenu = document.getElementById('opcionesMenu');
+        
+        if (opcionesToggle && opcionesMenu) {
+            opcionesToggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                opcionesMenu.classList.toggle('show');
+            });
+            
+            // Cerrar el menú al hacer click fuera
+            document.addEventListener('click', function(e) {
+                if (!opcionesToggle.contains(e.target) && !opcionesMenu.contains(e.target)) {
+                    opcionesMenu.classList.remove('show');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
